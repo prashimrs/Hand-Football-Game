@@ -153,15 +153,15 @@ def shooting_phase(ball_holder, player_score, ai_score, target):
         print(f"    AI (goalkeeper) picked: {ai_num}")
 
         if p_num == ai_num:
-            print("    SAVED! AI blocked your shot!")
+            print("   GOAAAAL! You scored!")
+            player_score += 1
             time.sleep(1)
             return player_score, ai_score, "player"   # defender (AI) → no, conceding team gets ball
             # "team that conceded/defended gets the ball next"
             # defender saved → defender gets ball? The rule says "defended gets the ball"
             # So AI defended → AI gets the ball
         else:
-            print("    GOAAAAL! You scored!")
-            player_score += 1
+            print("    Goal saved")
             time.sleep(1)
             return player_score, ai_score, "ai"   # AI conceded → AI gets ball
 
@@ -177,12 +177,12 @@ def shooting_phase(ball_holder, player_score, ai_score, target):
         print(f"    AI shot: {ai_num}")
 
         if p_num == ai_num:
-            print("    GREAT SAVE! You blocked the AI's shot!")
+            print("    AI scored! Unlucky.")
+            ai_score += 1
             time.sleep(1)
             return player_score, ai_score, "player"   # you defended → you get ball
         else:
-            print("    AI scored! Unlucky.")
-            ai_score += 1
+            print("    Great Save.")
             time.sleep(1)
             return player_score, ai_score, "player"   # you conceded → you get ball
 
